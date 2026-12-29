@@ -3,64 +3,76 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StudyMaster AI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101525;color:#f4f6ff;font-family:Arial,sans-serif}
-header{padding:24px 18px;background:linear-gradient(120deg,#243d79,#5635a5)}
-header h1{margin:0;font-size:27px}
-header p{color:#d7ddff;margin-bottom:0}
-main{max-width:850px;margin:auto;padding:18px}
-.card{background:#1c263d;border:1px solid #303d5c;border-radius:16px;padding:18px;margin:15px 0}
-h2{font-size:20px;margin-top:0}
+body{margin:0;background:#101525;color:#f5f6ff;font-family:Arial,sans-serif}
+header{padding:25px 18px;background:linear-gradient(120deg,#263e80,#653cb2)}
+header h1{margin:0;font-size:29px}
+header p{color:#e1e5ff}
+main{max-width:850px;margin:auto;padding:16px}
+.card{background:#1c2740;border:1px solid #344363;border-radius:16px;padding:18px;margin:15px 0}
+h2{margin-top:0;font-size:21px}
 label{display:block;margin:14px 0 7px}
-select,input{width:100%;padding:13px;border-radius:10px;border:1px solid #526080;background:#111a2d;color:white;font-size:16px}
-button{border:0;border-radius:10px;padding:13px 17px;background:#7861ef;color:white;font-size:16px;font-weight:bold;cursor:pointer;margin-top:12px}
-button:active{opacity:.8}
-.secondary{background:#344463}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-.subject{background:#263451;padding:15px;border-radius:12px;text-align:center;cursor:pointer;border:1px solid #3b4c70}
-.subject:hover{background:#35476e}
-#result{line-height:1.7;white-space:pre-wrap}
-.small{color:#aebbd8;font-size:14px}
-footer{text-align:center;color:#8290b0;padding:25px}
+input,select,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #526080;background:#111a2d;color:white;font-size:16px}
+button{border:0;border-radius:10px;padding:13px 17px;background:#7961ed;color:white;font-size:16px;font-weight:bold;margin-top:12px;cursor:pointer}
+button.secondary{background:#394b6d}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:10px}
+.subject{background:#293858;padding:16px 8px;border-radius:12px;text-align:center;cursor:pointer;border:1px solid #405477}
+.subject.selected{border:2px solid #a99aff;background:#394a78}
+.small{font-size:13px;color:#aebbd8}
+.progress{height:12px;background:#35415d;border-radius:20px;overflow:hidden}
+#bar{height:100%;width:0;background:#8c79ff;transition:.3s}
+.hidden{display:none}
+.result{line-height:1.8;white-space:pre-wrap}
+footer{text-align:center;color:#8492b2;padding:25px}
+.tag{display:inline-block;background:#34466a;border-radius:20px;padding:6px 10px;margin:3px;font-size:13px}
 </style>
 </head>
 <body>
 <header>
 <h1>🎓 StudyMaster AI</h1>
-<p>המורה הפרטי שלך. לומדים, מתקדמים ומצליחים.</p>
+<p>המורה הפרטי שלך. לומדים, מתרגלים ומתקדמים.</p>
 </header>
 
 <main>
 <section class="card">
 <h2>ברוך הבא ל־StudyMaster!</h2>
-<p>כאן אפשר ללמוד מקצועות שונים, לתרגל ולבדוק את ההבנה שלך.</p>
-<p class="small">גרסת פיתוח ראשונית – יכולות AI יתווספו בהמשך.</p>
+<p>בחר מקצוע, הגדר את הרמה שלך והתחל ללמוד.</p>
+<p class="small">גרסת אבטיפוס: מערכת לימוד ראשונית. עדיין אין חיבור למנוע AI.</p>
+</section>
+
+<section class="card">
+<h2>🎮 מצב למידה</h2>
+<select id="mode" onchange="changeMode()">
+<option value="normal">מצב רגיל – מורה פרטי</option>
+<option value="game">מצב משחקי – צבירת XP</option>
+</select>
+<p id="modeInfo" class="small">לומדים בקצב אישי ובצורה מסודרת.</p>
 </section>
 
 <section class="card">
 <h2>📚 בחירת מקצוע</h2>
-<div class="grid">
-<div class="subject" onclick="choose('מתמטיקה')">📐<br>מתמטיקה</div>
-<div class="subject" onclick="choose('אנגלית')">🇬🇧<br>אנגלית</div>
-<div class="subject" onclick="choose('עברית')">📖<br>עברית</div>
-<div class="subject" onclick="choose('ערבית')">🌍<br>ערבית</div>
-<div class="subject" onclick="choose('היסטוריה')">🏛️<br>היסטוריה</div>
-<div class="subject" onclick="choose('תנ״ך')">📜<br>תנ״ך</div>
-<div class="subject" onclick="choose('ביולוגיה')">🧬<br>ביולוגיה</div>
-<div class="subject" onclick="choose('כימיה')">⚗️<br>כימיה</div>
-<div class="subject" onclick="choose('פיזיקה')">⚡<br>פיזיקה</div>
-<div class="subject" onclick="choose('ספרות')">📚<br>ספרות</div>
-<div class="subject" onclick="choose('אזרחות')">⚖️<br>אזרחות</div>
-<div class="subject" onclick="choose('גאוגרפיה')">🌎<br>גאוגרפיה</div>
+<div class="grid" id="subjects">
+<div class="subject" onclick="pick('מתמטיקה',this)">📐<br>מתמטיקה</div>
+<div class="subject" onclick="pick('אנגלית',this)">🇬🇧<br>אנגלית</div>
+<div class="subject" onclick="pick('עברית',this)">📖<br>עברית</div>
+<div class="subject" onclick="pick('ערבית',this)">🌍<br>ערבית</div>
+<div class="subject" onclick="pick('היסטוריה',this)">🏛️<br>היסטוריה</div>
+<div class="subject" onclick="pick('תנ״ך',this)">📜<br>תנ״ך</div>
+<div class="subject" onclick="pick('ביולוגיה',this)">🧬<br>ביולוגיה</div>
+<div class="subject" onclick="pick('כימיה',this)">⚗️<br>כימיה</div>
+<div class="subject" onclick="pick('פיזיקה',this)">⚡<br>פיזיקה</div>
+<div class="subject" onclick="pick('ספרות',this)">📚<br>ספרות</div>
+<div class="subject" onclick="pick('אזרחות',this)">⚖️<br>אזרחות</div>
+<div class="subject" onclick="pick('גאוגרפיה',this)">🌎<br>גאוגרפיה</div>
 </div>
 </section>
 
 <section class="card">
-<h2>🧑‍🏫 הגדרת שיעור</h2>
-<label for="subject">מקצוע</label>
+<h2>🧑‍🏫 בניית שיעור</h2>
+<label>מקצוע</label>
 <select id="subject">
 <option>מתמטיקה</option><option>אנגלית</option>
 <option>עברית</option><option>ערבית</option>
@@ -69,63 +81,204 @@ footer{text-align:center;color:#8290b0;padding:25px}
 <option>פיזיקה</option><option>ספרות</option>
 <option>אזרחות</option><option>גאוגרפיה</option>
 </select>
-<label for="level">רמת לימוד</label>
+<label>רמת לימוד</label>
 <select id="level">
-<option>מתחילים</option><option>ביניים</option>
-<option>מתקדמים</option><option>5 יחידות לימוד</option>
+<option>מתחילים</option>
+<option>ביניים</option>
+<option>מתקדמים</option>
+<option>5 יחידות לימוד</option>
 </select>
-<label for="topic">מה תרצה ללמוד?</label>
-<input id="topic" placeholder="לדוגמה: משוואות, זמנים באנגלית...">
-<button onclick="startLesson()">התחל ללמוד</button>
-<div id="result"></div>
+<label>נושא השיעור</label>
+<input id="topic" placeholder="לדוגמה: משוואות, מערכת הנשימה...">
+<button onclick="createLesson()">צור שיעור</button>
+<div id="lesson" class="result"></div>
+</section>
+
+<section class="card hidden" id="practice">
+<h2>✏️ תרגול ובדיקת הבנה</h2>
+<p id="question"></p>
+<input id="answer" placeholder="כתוב את התשובה שלך">
+<button onclick="checkAnswer()">בדוק תשובה</button>
+<p id="feedback" class="result"></p>
+<button class="secondary" onclick="newQuestion()">שאלה נוספת</button>
 </section>
 
 <section class="card">
-<h2>🎯 תרגול קצר</h2>
-<p>כמה זה 8 × 7?</p>
-<input id="answer" type="number" placeholder="הקלד תשובה">
-<button onclick="checkAnswer()">בדוק תשובה</button>
-<p id="feedback"></p>
+<h2>🗂️ כרטיסיות למידה</h2>
+<p>צור כרטיסיות כדי לזכור מושגים חשובים.</p>
+<input id="term" placeholder="שם המושג">
+<textarea id="definition" rows="3" placeholder="ההסבר שלך"></textarea>
+<button onclick="addCard()">הוסף כרטיסייה</button>
+<div id="cards"></div>
 </section>
 
 <section class="card">
 <h2>🏆 ההתקדמות שלי</h2>
 <p>נקודות ניסיון: <strong id="xp">0</strong> XP</p>
-<p class="small">כל תרגול שתשלים יעזור לך להתקדם.</p>
+<div class="progress"><div id="bar"></div></div>
+<p id="rank">דרגה: מתחיל</p>
+<p id="achievements" class="small">הישגים: עדיין לא נפתחו הישגים.</p>
 </section>
 </main>
 
-<footer>StudyMaster AI · לומדים בדרך שלנו</footer>
+<footer>StudyMaster AI · גרסת פיתוח</footer>
 
 <script>
-let xp=0;
-function choose(name){
-document.getElementById('subject').value=name;
-document.getElementById('topic').focus();
+const questions={
+"מתמטיקה":[
+{q:"כמה זה 8 × 7?",a:["56"],why:"8 כפול 7 שווה 56."},
+{q:"כמה זה 100 פחות 37?",a:["63"],why:"100 פחות 37 שווה 63."},
+{q:"פתור: x + 5 = 12. מהו x?",a:["7"],why:"מחסרים 5 משני האגפים ומקבלים x = 7."}
+],
+"אנגלית":[
+{q:"מה פירוש המילה Apple?",a:["תפוח","an apple"],why:"Apple פירושה תפוח."},
+{q:"מהי צורת העבר של Go?",a:["went"],why:"Go היא צורת ההווה ו-Went היא צורת העבר."}
+],
+"עברית":[
+{q:"מהו ההפך של המילה 'אמיץ'?",a:["פחדן"],why:"פחדן הוא אדם שאינו מגלה אומץ."}
+],
+"ערבית":[
+{q:"מה פירוש המילה سلام (סלאם)?",a:["שלום"],why:"סלאם פירושה שלום."}
+],
+"היסטוריה":[
+{q:"באיזו שנה הוקמה מדינת ישראל?",a:["1948","תשח"],why:"מדינת ישראל הוכרזה בשנת 1948."}
+],
+"תנ״ך":[
+{q:"מי בנה את התיבה לפי סיפור המבול?",a:["נח"],why:"נח בנה את התיבה לפי ההוראות בסיפור."}
+],
+"ביולוגיה":[
+{q:"איזה איבר מזרים דם בגוף?",a:["הלב"],why:"הלב הוא שריר שמזרים דם דרך כלי הדם."}
+],
+"כימיה":[
+{q:"מהו הסמל הכימי של מים?",a:["h2o"],why:"מולקולת מים מורכבת משני אטומי מימן ואטום חמצן."}
+],
+"פיזיקה":[
+{q:"באיזו יחידה מודדים כוח?",a:["ניוטון","newton"],why:"יחידת הכוח במערכת SI היא ניוטון."}
+],
+"ספרות":[
+{q:"איך נקרא האדם שמספר את הסיפור?",a:["מספר"],why:"המספר הוא הקול שמציג את אירועי הסיפור."}
+],
+"אזרחות":[
+{q:"איך נקרא העיקרון שלפיו כולם כפופים לחוק?",a:["שלטון החוק"],why:"שלטון החוק קובע שהחוק חל על כולם."}
+],
+"גאוגרפיה":[
+{q:"מהי בירת צרפת?",a:["פריז","paris"],why:"פריז היא בירת צרפת."}
+]
+};
+
+let xp=Number(localStorage.getItem("sm_xp")||0);
+let currentSubject="מתמטיקה";
+let currentQuestion=0;
+let cards=JSON.parse(localStorage.getItem("sm_cards")||"[]");
+
+function pick(name,element){
+currentSubject=name;
+document.getElementById("subject").value=name;
+document.querySelectorAll(".subject").forEach(x=>x.classList.remove("selected"));
+element.classList.add("selected");
 }
-function startLesson(){
-const subject=document.getElementById('subject').value;
-const level=document.getElementById('level').value;
-const topic=document.getElementById('topic').value.trim();
-if(!topic){
-document.getElementById('result').textContent='כתוב מה תרצה ללמוד כדי להתחיל.';
-return;
+
+function changeMode(){
+let game=document.getElementById("mode").value==="game";
+document.getElementById("modeInfo").textContent=game?
+"מצב משחקי פעיל! כל תשובה נכונה מעניקה נקודות ניסיון.":
+"לומדים בקצב אישי ובצורה מסודרת.";
 }
-document.getElementById('result').textContent=
-'בחרת ללמוד '+subject+' ברמת '+level+'.\nהנושא: '+topic+
-'\n\nהמסך מוכן! בשלב הבא נחבר מנוע AI שיוכל להסביר, ללמד ולתת תרגילים בנושא.';
+
+function createLesson(){
+let subject=document.getElementById("subject").value;
+let level=document.getElementById("level").value;
+let topic=document.getElementById("topic").value.trim();
+if(!topic){alert("צריך לכתוב נושא לשיעור.");return;}
+currentSubject=subject;
+document.getElementById("lesson").textContent=
+"📘 השיעור שלך מוכן!\n\n"+
+"מקצוע: "+subject+"\n"+
+"רמה: "+level+"\n"+
+"נושא: "+topic+"\n\n"+
+"שלבי הלמידה:\n"+
+"1. כתוב מה אתה כבר יודע על הנושא.\n"+
+"2. נסה להסביר את הנושא במילים שלך.\n"+
+"3. רשום שאלה אחת שלא ברורה לך.\n"+
+"4. חפש דוגמה מהספר או מהמחברת ונסה לפתור אותה.\n\n"+
+"זהו שיעור תכנון ראשוני. ההסברים עדיין אינם נוצרים על ידי AI.";
+document.getElementById("practice").classList.remove("hidden");
+currentQuestion=-1;
+newQuestion();
 }
+
+function newQuestion(){
+let list=questions[currentSubject]||questions["מתמטיקה"];
+currentQuestion=(currentQuestion+1)%list.length;
+document.getElementById("question").textContent=list[currentQuestion].q;
+document.getElementById("answer").value="";
+document.getElementById("feedback").textContent="";
+}
+
 function checkAnswer(){
-const answer=document.getElementById('answer').value;
-const feedback=document.getElementById('feedback');
-if(answer==='56'){
-feedback.textContent='נכון מאוד! קיבלת 10 נקודות ניסיון.';
+let list=questions[currentSubject]||questions["מתמטיקה"];
+let item=list[currentQuestion];
+let answer=document.getElementById("answer").value.trim().toLowerCase();
+if(!answer){alert("כתוב תשובה לפני הבדיקה.");return;}
+if(item.a.map(x=>x.toLowerCase()).includes(answer)){
+document.getElementById("feedback").textContent="נכון! "+item.why;
 xp+=10;
-document.getElementById('xp').textContent=xp;
+saveProgress();
 }else{
-feedback.textContent='נסה שוב. אפשר לחשב 8 קבוצות של 7.';
+document.getElementById("feedback").textContent="עדיין לא. נסה שוב.\nרמז: "+item.why;
 }
 }
+
+function saveProgress(){
+localStorage.setItem("sm_xp",xp);
+document.getElementById("xp").textContent=xp;
+document.getElementById("bar").style.width=(xp%100)+"%";
+let rank=xp>=200?"מומחה":xp>=100?"מתקדם":xp>=50?"מתרגל":"מתחיל";
+document.getElementById("rank").textContent="דרגה: "+rank;
+let a=[];
+if(xp>=10)a.push("🌟 צעד ראשון");
+if(xp>=50)a.push("🏅 מתמיד");
+if(xp>=100)a.push("🏆 מתקדם");
+document.getElementById("achievements").textContent=
+"הישגים: "+(a.length?a.join(" · "):"עדיין לא נפתחו הישגים.");
+}
+
+function addCard(){
+let term=document.getElementById("term").value.trim();
+let definition=document.getElementById("definition").value.trim();
+if(!term||!definition){alert("צריך למלא מושג והסבר.");return;}
+cards.push({term,definition});
+localStorage.setItem("sm_cards",JSON.stringify(cards));
+document.getElementById("term").value="";
+document.getElementById("definition").value="";
+renderCards();
+}
+
+function renderCards(){
+let area=document.getElementById("cards");
+area.innerHTML="";
+cards.forEach((card,index)=>{
+let box=document.createElement("div");
+box.className="card";
+let title=document.createElement("strong");
+title.textContent=card.term;
+let desc=document.createElement("p");
+desc.textContent=card.definition;
+let del=document.createElement("button");
+del.className="secondary";
+del.textContent="מחק כרטיסייה";
+del.onclick=()=>{
+cards.splice(index,1);
+localStorage.setItem("sm_cards",JSON.stringify(cards));
+renderCards();
+};
+box.append(title,desc,del);
+area.appendChild(box);
+});
+}
+
+saveProgress();
+renderCards();
 </script>
 </body>
 </html>
