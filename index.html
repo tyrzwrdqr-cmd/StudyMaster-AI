@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyMaster AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101525;color:#f4f6ff;font-family:Arial,sans-serif}
+header{padding:24px 18px;background:linear-gradient(120deg,#243d79,#5635a5)}
+header h1{margin:0;font-size:27px}
+header p{color:#d7ddff;margin-bottom:0}
+main{max-width:850px;margin:auto;padding:18px}
+.card{background:#1c263d;border:1px solid #303d5c;border-radius:16px;padding:18px;margin:15px 0}
+h2{font-size:20px;margin-top:0}
+label{display:block;margin:14px 0 7px}
+select,input{width:100%;padding:13px;border-radius:10px;border:1px solid #526080;background:#111a2d;color:white;font-size:16px}
+button{border:0;border-radius:10px;padding:13px 17px;background:#7861ef;color:white;font-size:16px;font-weight:bold;cursor:pointer;margin-top:12px}
+button:active{opacity:.8}
+.secondary{background:#344463}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.subject{background:#263451;padding:15px;border-radius:12px;text-align:center;cursor:pointer;border:1px solid #3b4c70}
+.subject:hover{background:#35476e}
+#result{line-height:1.7;white-space:pre-wrap}
+.small{color:#aebbd8;font-size:14px}
+footer{text-align:center;color:#8290b0;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>🎓 StudyMaster AI</h1>
+<p>המורה הפרטי שלך. לומדים, מתקדמים ומצליחים.</p>
+</header>
+
+<main>
+<section class="card">
+<h2>ברוך הבא ל־StudyMaster!</h2>
+<p>כאן אפשר ללמוד מקצועות שונים, לתרגל ולבדוק את ההבנה שלך.</p>
+<p class="small">גרסת פיתוח ראשונית – יכולות AI יתווספו בהמשך.</p>
+</section>
+
+<section class="card">
+<h2>📚 בחירת מקצוע</h2>
+<div class="grid">
+<div class="subject" onclick="choose('מתמטיקה')">📐<br>מתמטיקה</div>
+<div class="subject" onclick="choose('אנגלית')">🇬🇧<br>אנגלית</div>
+<div class="subject" onclick="choose('עברית')">📖<br>עברית</div>
+<div class="subject" onclick="choose('ערבית')">🌍<br>ערבית</div>
+<div class="subject" onclick="choose('היסטוריה')">🏛️<br>היסטוריה</div>
+<div class="subject" onclick="choose('תנ״ך')">📜<br>תנ״ך</div>
+<div class="subject" onclick="choose('ביולוגיה')">🧬<br>ביולוגיה</div>
+<div class="subject" onclick="choose('כימיה')">⚗️<br>כימיה</div>
+<div class="subject" onclick="choose('פיזיקה')">⚡<br>פיזיקה</div>
+<div class="subject" onclick="choose('ספרות')">📚<br>ספרות</div>
+<div class="subject" onclick="choose('אזרחות')">⚖️<br>אזרחות</div>
+<div class="subject" onclick="choose('גאוגרפיה')">🌎<br>גאוגרפיה</div>
+</div>
+</section>
+
+<section class="card">
+<h2>🧑‍🏫 הגדרת שיעור</h2>
+<label for="subject">מקצוע</label>
+<select id="subject">
+<option>מתמטיקה</option><option>אנגלית</option>
+<option>עברית</option><option>ערבית</option>
+<option>היסטוריה</option><option>תנ״ך</option>
+<option>ביולוגיה</option><option>כימיה</option>
+<option>פיזיקה</option><option>ספרות</option>
+<option>אזרחות</option><option>גאוגרפיה</option>
+</select>
+<label for="level">רמת לימוד</label>
+<select id="level">
+<option>מתחילים</option><option>ביניים</option>
+<option>מתקדמים</option><option>5 יחידות לימוד</option>
+</select>
+<label for="topic">מה תרצה ללמוד?</label>
+<input id="topic" placeholder="לדוגמה: משוואות, זמנים באנגלית...">
+<button onclick="startLesson()">התחל ללמוד</button>
+<div id="result"></div>
+</section>
+
+<section class="card">
+<h2>🎯 תרגול קצר</h2>
+<p>כמה זה 8 × 7?</p>
+<input id="answer" type="number" placeholder="הקלד תשובה">
+<button onclick="checkAnswer()">בדוק תשובה</button>
+<p id="feedback"></p>
+</section>
+
+<section class="card">
+<h2>🏆 ההתקדמות שלי</h2>
+<p>נקודות ניסיון: <strong id="xp">0</strong> XP</p>
+<p class="small">כל תרגול שתשלים יעזור לך להתקדם.</p>
+</section>
+</main>
+
+<footer>StudyMaster AI · לומדים בדרך שלנו</footer>
+
+<script>
+let xp=0;
+function choose(name){
+document.getElementById('subject').value=name;
+document.getElementById('topic').focus();
+}
+function startLesson(){
+const subject=document.getElementById('subject').value;
+const level=document.getElementById('level').value;
+const topic=document.getElementById('topic').value.trim();
+if(!topic){
+document.getElementById('result').textContent='כתוב מה תרצה ללמוד כדי להתחיל.';
+return;
+}
+document.getElementById('result').textContent=
+'בחרת ללמוד '+subject+' ברמת '+level+'.\nהנושא: '+topic+
+'\n\nהמסך מוכן! בשלב הבא נחבר מנוע AI שיוכל להסביר, ללמד ולתת תרגילים בנושא.';
+}
+function checkAnswer(){
+const answer=document.getElementById('answer').value;
+const feedback=document.getElementById('feedback');
+if(answer==='56'){
+feedback.textContent='נכון מאוד! קיבלת 10 נקודות ניסיון.';
+xp+=10;
+document.getElementById('xp').textContent=xp;
+}else{
+feedback.textContent='נסה שוב. אפשר לחשב 8 קבוצות של 7.';
+}
+}
+</script>
+</body>
+</html>
